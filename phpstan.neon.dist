@@ -4,10 +4,13 @@ parameters:
         - src
         - tests
     ignoreErrors:
-        # The padding argument was added in PHP 8.5, and RsaPss only passes it there
+        # The padding argument was added in PHP 8.5, and RsaPss only passes it there.
+        # Static analysis runs on the lowest supported PHP version (8.4), where PHPStan
+        # rightly reports the extra argument. Once that version is 8.5, this entry no
+        # longer matches and PHPStan fails with "was not matched in reported errors":
+        # remove it then.
         -
             message: '#^Function openssl_(sign|verify) invoked with 5 parameters, 3\-4 required\.$#'
             identifier: arguments.count
             path: src/Signer/RsaPss.php
             count: 2
-            reportUnmatched: false
